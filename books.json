@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Title 1",
+    "author": "Mahmoud Ali",
+    "isbn": "984-5984-8458",
+    "count": 1
+  },
+  {
+    "title": "Title 2",
+    "author": "Mahmoud Ali",
+    "isbn": "984-5984-8458",
+    "count": 2
+  }
+]
