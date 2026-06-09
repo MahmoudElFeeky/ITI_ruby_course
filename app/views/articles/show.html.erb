@@ -1,0 +1,23 @@
+<div class="card shadow-sm mb-4">
+  <% if @article.image.attached? %>
+    <%= image_tag @article.image, class: "card-img-top", style: "max-height: 400px; object-fit: cover;" %>
+  <% end %>
+  
+  <div class="card-body p-5">
+    <h1 class="card-title display-5"><%= @article.title %></h1>
+    <p class="text-muted mb-4">Written by: <strong><%= @article.user.email %></strong></p>
+    
+    <div class="card-text fs-5" style="white-space: pre-line;">
+      <%= @article.body %>
+    </div>
+  </div>
+  
+  <div class="card-footer bg-white p-3 d-flex gap-2">
+    <%= link_to "← Back to Articles", articles_path, class: "btn btn-outline-secondary" %>
+    
+    <% if user_signed_in? && current_user == @article.user %>
+      <%= link_to "Edit Article", edit_article_path(@article), class: "btn btn-primary" %>
+      <%= button_to "Delete Article", @article, method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "btn btn-danger" %>
+    <% end %>
+  </div>
+</div>

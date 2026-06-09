@@ -1,0 +1,20 @@
+<div id="<%= dom_id article %>" style="border: 1px solid black; padding: 10px; margin-bottom: 10px;">
+  <h2><%= article.title %></h2>
+  <p><strong>Author:</strong> <%= article.user.email %></p>
+  <p><%= article.body %></p>
+
+  <% if article.image.attached? %>
+    <%= image_tag article.image, style: "max-width: 300px; display: block; margin: 10px 0;" %>
+  <% end %>
+
+  <% if user_signed_in? %>
+    <% if current_user == article.user %>
+      <%= link_to "Edit", edit_article_path(article) %> |
+      <%= button_to "Delete", article, method: :delete, style: "display:inline;" %>
+    <% else %>
+      <%= button_to "Report Article (#{article.reports_count})", report_article_path(article), method: :patch %>
+    <% end %>
+  <% end %>
+  
+  <%= link_to "View full article", article %>
+</div>
